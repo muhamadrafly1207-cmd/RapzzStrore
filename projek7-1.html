@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheckOut</title>
+</head>
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body {
+        background-color: #6fa2ef;
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #1a3c8f;
+        padding: 1rem;
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+    }
+
+    .navbar li {
+        color: white;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transform: skewX(-10deg);
+        display: inline-block;
+        text-shadow: -2px 2px 0 #1a3c8f, 2px -2px 0 #e63946;
+    }
+
+   
+    .checkout {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.3rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.7rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    .nominal-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .nominal-item {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        background-color: white;
+        cursor: pointer;
+    }
+
+    .payment-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .payment-item {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        background-color: white;
+        cursor: pointer;
+    }
+
+    .btn-beli {
+        width: 100%;
+        padding: 1rem;
+        background-color: #3e83ea;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .nominal-item, .payment-item {
+        transition: all 0.2s;
+    }
+
+    .nominal-item:hover, .payment-item:hover {
+        background-color: #1a3c8f;
+        color: white;
+    }
+
+    .nominal-item:has(input:checked), .payment-item:has(input:checked) {
+        border: 2px solid #1a3c8f;
+        background-color: #e8f0ff;
+    }
+
+    .btn-beli:hover {
+        background-color: #1a3c8f;
+    }
+
+    .banner {
+        padding: 0.2rem;
+    }
+
+    .banner video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    }
+
+    .nominal-item img, .payment-item img {
+        width: 40px;
+        margin-bottom: 0.5rem;
+    }
+
+    .checkout h2 {
+        margin-bottom: 1rem;
+        margin-top: 1.5rem;
+        color: #1a3c8f;
+    }
+</style>
+<body>
+    
+    <nav class="navbar">
+        <div class="logo">
+            RapzzStore
+        </div>
+        <ul>
+            <li>Home</li>
+            <li>Cara TopUp</li>
+            <li>Bantuan</li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+    <video autoplay muted loop playsinline>
+        <source src="banner.mp4" type="video/mp4">
+    </video>
+     </section>
+
+    <section class="checkout">
+        <div class="form-group">
+            <label for="User-id">User Id</label>
+            <input type="text" id="User-id" placeholder="Masukan User Id">
+        </div>
+
+        <div class="form-group">
+            <label for="Server-Id">Server-Id</label>
+            <input type="text" id="Server-id" placeholder="Masukan Server Id">
+        </div>
+
+        <h2>Diamond</h2>
+        <div class="nominal-list">
+            <label class="nominal-item">
+                <input type="radio" name="nominal" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png" alt="Diamond">
+                <p>86 diamonds</p>
+                <p>Rp20.000</p>
+            </label>
+        
+
+            <label class="nominal-item">
+                <input type="radio" name="nominal" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png" alt="Diamond">
+                <p>172 diamonds</p>
+                <p>Rp40.000</p>
+            </label>
+        
+
+            <label class="nominal-item">
+                <input type="radio" name="nominal" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png" alt="Diamond">
+                <p>257 diamonds</p>
+                <p>Rp60.000</p>
+            </label>
+        
+
+            <label class="nominal-item">
+                <input type="radio" name="nominal" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48e.png" alt="Diamond">
+                <p>344 diamonds</p>
+                <p>Rp80.000</p>
+            </label>
+        </div>
+
+        <h2>Pembayaran</h2>
+        <div class="payment-list">
+              <label class="payment-item">
+                <input type="radio" name="payment" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f2.png" alt="DANA">
+              <p>DANA</p>
+          </label>
+
+              <label class="payment-item">
+                <input type="radio" name="payment" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f2.png" alt="GOPAY">
+              <p>GOPAY</p>
+          </label>
+
+              <label class="payment-item">
+                <input type="radio" name="payment" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3e6.png" alt="Transfer BANK">
+              <p>Transfer BANK</p>
+          </label>
+
+              <label class="payment-item">
+                <input type="radio" name="payment" hidden>
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f1.png" alt="QRIS">
+              <p>QRIS</p>
+           </label>
+        </div>
+
+        <button class="btn-beli">Beli Sekarang</button>
+    </section>
+</body>
+</html>

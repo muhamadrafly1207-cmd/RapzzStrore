@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapzzStore — Top Up Game Cepat &amp; Mudah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="logo" aria-label="RapzzStore Beranda">RapzzStore</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <nav id="navLinks" class="nav-links" aria-label="Navigasi utama">
+        <a href="#home" data-nav="home">Katalog</a>
+        <a href="#pesanan" data-nav="pesanan">Cek Pesanan</a>
+        <a href="#cara-topup" data-nav="cara-topup">Cara TopUp</a>
+        <a href="#bantuan" data-nav="bantuan">Bantuan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- ==================== VIEW: HOME / KATALOG ==================== -->
+    <section id="view-home" class="view is-active" aria-label="Katalog Game">
+      <div class="hero">
+        <div class="hero-media" id="heroMedia" aria-hidden="true">
+          <video id="heroVideo" autoplay muted loop playsinline preload="metadata">
+            <source src="banner.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">RapzzStore &bull;</p>
+          <h1>Top up game aman, mudah, proses cepat.</h1>
+          <p class="hero-sub">Pilih game, masukkan ID akun, dan selesaikan pembayaran dalam hitungan detik.</p>
+
+          <form class="search-box" id="searchForm" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Cari game, contoh: Mobile Legends..." autocomplete="off">
+            <button type="button" id="searchClear" class="search-clear" aria-label="Hapus pencarian" hidden>&times;</button>
+          </form>
+
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+              Proses 1&ndash;3 menit
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+              QRIS, DANA, GoPay &amp; Bank
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Tanpa password akun
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Katalog Game -->
+      <section class="panel" id="katalog" aria-labelledby="catalogHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="catalogHeading">Pilih Game</h2>
+            <p class="panel-desc" id="catalogCount">4 game tersedia</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter kategori game">
+            <button type="button" class="filter-tab is-active" data-category="all" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-tab" data-category="MOBA" role="tab" aria-selected="false">MOBA</button>
+            <button type="button" class="filter-tab" data-category="Battle Royale" role="tab" aria-selected="false">Battle Royale</button>
+          </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <p>Game yang kamu cari tidak ditemukan.</p>
+          <button type="button" class="btn btn-outline" id="resetFilterBtn">Tampilkan semua game</button>
+        </div>
+      </section>
+
+      <!-- Transaksi Terakhir (muncul jika ada riwayat di localStorage) -->
+      <section class="panel" id="recentOrdersPanel" aria-labelledby="recentHeading" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="recentHeading">Pesanan Terakhir</h2>
+            <p class="panel-desc">Tersimpan di browser ini (simulasi)</p>
+          </div>
+          <a href="#pesanan" class="link-action">Lihat semua &rarr;</a>
+        </div>
+        <div class="order-list" id="recentOrdersList"></div>
+      </section>
+
+      <!-- Cara TopUp -->
+      <section class="panel" id="cara-topup" aria-labelledby="howHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="howHeading">Cara TopUp</h2>
+            <p class="panel-desc">Empat langkah singkat sampai item masuk ke akunmu</p>
+          </div>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3>Pilih Game</h3>
+            <p>Klik game yang ingin kamu isi ulang dari katalog di atas.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3>Masukkan ID</h3>
+            <p>Isi User ID (dan Server ID khusus Mobile Legends), lalu cek nickname bila perlu.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3>Pilih Nominal &amp; Bayar</h3>
+            <p>Tentukan jumlah item dan metode pembayaran seperti QRIS, DANA, GoPay, atau Transfer Bank.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">04</span>
+            <h3>Selesai</h3>
+            <p>Klik tombol bayar pada invoice untuk melihat struk dan riwayat pesanan.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Bantuan / FAQ -->
+      <section class="panel" id="bantuan" aria-labelledby="faqHeading">
+        <div class="panel-head">
+          <div>
+            <h2 id="faqHeading">Bantuan &amp; FAQ</h2>
+            <p class="panel-desc">Pertanyaan yang paling sering ditanyakan</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Apakah website ini memakai uang asli?</summary>
+            <p>Tidak. RapzzStore ini berjalan sebagai simulasi front-end tanpa database dan tanpa payment gateway asli. Semua transaksi dan invoice disimpan sementara di <code>localStorage</code> browser kamu.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Di mana cara melihat User ID dan Server ID?</summary>
+            <p>Buka game lalu ketuk foto profil di pojok layar. Pada Mobile Legends, ID tampil dalam format <code>12345678 (1234)</code>—angka pertama adalah User ID dan angka dalam kurung adalah Server ID.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kenapa fitur Cek Nickname menghasilkan nama acak?</summary>
+            <p>Karena tidak terhubung ke API server game asli, tombol Cek Nickname menampilkan nickname simulasi secara konsisten berdasarkan angka ID yang kamu masukkan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Metode pembayaran mana yang tanpa biaya admin?</summary>
+            <p>Pada simulasi ini, QRIS gratis biaya admin (Rp0). DANA dan GoPay dikenakan biaya Rp500, sedangkan Transfer Bank dikenakan biaya Rp1.000.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW: CHECKOUT ==================== -->
+    <section id="view-checkout" class="view" aria-label="Checkout Top Up" hidden>
+      <div class="checkout-topbar">
+        <a href="#home" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Kembali ke Katalog
+        </a>
+        <span class="demo-tag">Checkout</span>
+      </div>
+
+      <div class="checkout-layout">
+        <div class="checkout-steps">
+          <!-- Selected Game Header -->
+          <div class="game-header-card" id="checkoutGameHeader"></div>
+
+          <!-- Step 1: Data Akun -->
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">1</span>
+              <div>
+                <h2>Masukkan Data Akun</h2>
+                <p id="accountHint">Masukkan User ID sesuai profil game kamu</p>
+              </div>
+              <button type="button" class="help-id-btn" id="openIdHelpBtn">Cara cek ID?</button>
+            </div>
+
+            <div class="account-fields" id="accountFields">
+              <div class="form-group">
+                <label for="userIdInput">User ID</label>
+                <input type="text" id="userIdInput" inputmode="numeric" placeholder="Contoh: 123456789" autocomplete="off">
+              </div>
+              <div class="form-group" id="serverIdGroup">
+                <label for="serverIdInput">Server / Zone ID</label>
+                <input type="text" id="serverIdInput" inputmode="numeric" placeholder="Contoh: 1234" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="account-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="checkNickBtn">Cek Nickname</button>
+              <span class="nick-result" id="nickResult" aria-live="polite"></span>
+            </div>
+            <p class="field-error" id="accountError" role="alert" hidden></p>
+          </div>
+
+          <!-- Step 2: Nominal -->
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 id="nominalHeading">Pilih Nominal</h2>
+                <p>Harga sudah termasuk PPN</p>
+              </div>
+            </div>
+            <div class="nominal-list" id="nominalList" role="radiogroup" aria-labelledby="nominalHeading"></div>
+            <p class="field-error" id="nominalError" role="alert" hidden></p>
+          </div>
+
+          <!-- Step 3: Pembayaran -->
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">3</span>
+              <div>
+                <h2>Pilih Pembayaran</h2>
+                <p>Pilih metode simulasi pembayaran yang kamu mau</p>
+              </div>
+            </div>
+            <div class="payment-groups" id="paymentGroups"></div>
+            <p class="field-error" id="paymentError" role="alert" hidden></p>
+          </div>
+
+          <!-- Step 4: Kontak Opsional -->
+          <div class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">4</span>
+              <div>
+                <h2>Kontak Bukti Transaksi <span class="opt-label">(Opsional)</span></h2>
+                <p>Untuk menampilkan info kontak di struk pesanan</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactInput">No. WhatsApp atau Email</label>
+              <input type="text" id="contactInput" placeholder="Contoh: 081234567890 atau nama@email.com" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Summary Sidebar -->
+        <aside class="checkout-summary" aria-label="Ringkasan Pesanan">
+          <div class="summary-card">
+            <h2>Ringkasan Pesanan</h2>
+            <dl class="summary-rows">
+              <div>
+                <dt>Game</dt>
+                <dd id="sumGame">-</dd>
+              </div>
+              <div>
+                <dt>Akun</dt>
+                <dd id="sumAccount" class="mono">Belum diisi</dd>
+              </div>
+              <div id="sumNickRow" hidden>
+                <dt>Nickname</dt>
+                <dd id="sumNick">-</dd>
+              </div>
+              <div>
+                <dt>Item</dt>
+                <dd id="sumItem">Belum dipilih</dd>
+              </div>
+              <div>
+                <dt>Metode Bayar</dt>
+                <dd id="sumPayment">Belum dipilih</dd>
+              </div>
+              <div class="summary-divider"></div>
+              <div>
+                <dt>Harga Item</dt>
+                <dd id="sumSubtotal" class="mono">Rp0</dd>
+              </div>
+              <div>
+                <dt>Biaya Admin</dt>
+                <dd id="sumFee" class="mono">Rp0</dd>
+              </div>
+              <div class="summary-total">
+                <dt>Total Bayar</dt>
+                <dd id="sumTotal" class="mono">Rp0</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnBeli">Beli Sekarang</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Mobile Sticky Action Bar -->
+      <div class="mobile-pay-bar" id="mobilePayBar">
+        <div>
+          <span class="mobile-pay-label">Total Bayar</span>
+          <strong id="mobileTotal" class="mono">Rp0</strong>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnBeliMobile">Beli Sekarang</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CEK PESANAN ==================== -->
+    <section id="view-pesanan" class="view" aria-label="Cek Pesanan" hidden>
+      <div class="checkout-topbar">
+        <a href="#home" class="back-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Kembali ke Katalog
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="clearHistoryBtn" hidden>Hapus Riwayat</button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Cek &amp; Riwayat Pesanan</h2>
+            <p class="panel-desc">Cari berdasarkan nomor invoice (mis. RPZ-...) atau User ID</p>
+          </div>
+        </div>
+
+        <form class="search-box search-box-light" id="orderSearchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input type="search" id="orderSearchInput" placeholder="Masukkan nomor invoice atau User ID..." autocomplete="off">
+        </form>
+
+        <div class="order-list" id="allOrdersList"></div>
+        <div class="empty-state" id="ordersEmpty" hidden>
+          <p id="ordersEmptyText">Belum ada pesanan yang tersimpan.</p>
+          <a href="#home" class="btn btn-primary">Mulai Top Up</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="logo logo-sm">RapzzStore</span>
+        <p class="footer-copy">Prototipe web top up game statis (tanpa database &amp; tanpa pembayaran asli).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Katalog</a>
+        <a href="#pesanan">Cek Pesanan</a>
+        <a href="#cara-topup">Cara TopUp</a>
+        <a href="#bantuan">Bantuan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: INVOICE / PEMBAYARAN ==================== -->
+  <div class="modal-backdrop" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow" id="invoiceStatusLabel">Menunggu Pembayaran</p>
+          <h2 id="invoiceTitle">Invoice Pesanan</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeInvoiceBtn" aria-label="Tutup invoice">&times;</button>
+      </div>
+      <div class="modal-body" id="invoiceBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BANTUAN CEK ID ==================== -->
+  <div class="modal-backdrop" id="idHelpModal" role="dialog" aria-modal="true" aria-labelledby="idHelpTitle" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="idHelpTitle">Cara Menemukan ID</h2>
+        <button type="button" class="modal-close" id="closeIdHelpBtn" aria-label="Tutup panduan">&times;</button>
+      </div>
+      <div class="modal-body" id="idHelpBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

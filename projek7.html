@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapzzStore</title>
+</head>
+
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body {
+        background-color: #6fa2ef;
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        background-color: #1a3c8f;
+        padding: 1rem;
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+    }
+
+    .navbar li {
+        color: white;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 4rem 1rem;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    .hero input {
+        padding: 0.7rem 1rem;
+        width: 60%;
+        border: none;
+        border-radius: 8px;
+    }
+
+    .game-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .game-card {
+        background-color: #fdfdfd;
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+    .game-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .game-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .game-card p {
+        padding: 0.8rem;
+        font-weight: bold;
+    }
+
+    .banner {
+        padding: 0.2rem;
+    }
+
+    .banner video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transform: skewX(-10deg);
+        display: inline-block;
+        text-shadow: -2px 2px 0 #1a3c8f, 2px -2px 0 #e63946;
+    }
+
+</style>
+
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            RapzzStore
+        </div>
+        <ul>
+            <li>Home</li>
+            <li>Cara TopUp</li>
+            <li>Bantuan</li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+    <video autoplay muted loop playsinline>
+        <source src="banner.mp4" type="video/mp4">
+    </video>
+     </section>
+
+    <section class="hero">
+        <h1>TopUp Aman, Mudah, Proses cepat</h1>
+        <input type="search" placeholder="Cari game...">
+    </section>
+
+    <section class="game-grid">
+        <div class="game-card">
+            <img src="https://play-lh.googleusercontent.com/D8r13ijO9c-0_1N-CP4d63mR1w6YhDuR2mBQUl27ELJAx0sKdaKtM5vCUnSLODKBVzUx7rZ9cW4Ir9jYiufsSQ" alt="Mobile Legends">
+            <p>Mobile Legends</p>
+        </div>
+
+        <div class="game-card">
+            <img src="https://i.pinimg.com/236x/8e/f9/4b/8ef94b36360769dcf3ab9699bc961445.jpg" alt="Free Fire">
+            <p>Free Fire</p>
+        </div>
+
+        <div class="game-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEbsfYYA3Ru42gvVXrgKWZAM_yM_W94s9S83wv1eDAopNAC3qh3kK1h4Oh&s=10" alt="PUBG Mobile">
+            <p>PUBG Mobile</p>
+        </div>
+
+        <div class="game-card">
+            <img src="https://garudaku.com/berita/content/images/2025/12/5-Hero-Honor-of-Kings-Paling-Overpowered-yang-Wajib-Dikuasai.webp">
+            <p>Honor Of Kings</p>
+        </div>
+    </section>
+</body>
+</html>
